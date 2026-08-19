@@ -1,0 +1,1522 @@
+/* =========================================================
+   REELYOU
+   CINEMATIC CREATIVE STUDIO
+   BLACK + WHITE + ELECTRIC BLUE
+========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: #000000;
+  color: #ffffff;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  background: #000000;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+  width: 100%;
+  height: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 7%;
+
+  position: sticky;
+  top: 0;
+
+  z-index: 9999;
+
+  background: #000000;
+
+  border-bottom: 1px solid #222222;
+}
+
+
+/* LOGO */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo img {
+  width: 150px;
+  height: auto;
+  display: block;
+
+  transition: 0.3s ease;
+}
+
+.navbar-logo img:hover {
+  transform: scale(1.04);
+}
+
+
+/* NAVIGATION */
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.navbar-links a {
+  position: relative;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  letter-spacing: 0.2px;
+
+  transition: 0.3s ease;
+}
+
+.navbar-links a:hover {
+  color: #1261ff;
+}
+
+
+/* BLUE UNDERLINE */
+
+.navbar-links a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -8px;
+
+  width: 0;
+  height: 2px;
+
+  background: #1261ff;
+
+  transition: width 0.3s ease;
+}
+
+.navbar-links a:hover::after {
+  width: 100%;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+  min-height: calc(100vh - 80px);
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  padding: 100px 7%;
+
+  overflow: hidden;
+
+  background: #000000;
+}
+
+
+/* =========================================================
+   HERO BLUE GLOW
+========================================================= */
+
+.hero-glow {
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  right: -200px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  border-radius: 50%;
+
+  background: rgba(18, 97, 255, 0.18);
+
+  filter: blur(130px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO GRID
+========================================================= */
+
+.hero-grid {
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 70px 70px;
+
+  mask-image: linear-gradient(
+    to right,
+    black,
+    transparent 80%
+  );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.hero-content {
+  position: relative;
+
+  z-index: 3;
+
+  max-width: 1000px;
+}
+
+
+/* =========================================================
+   HERO TAG
+========================================================= */
+
+.hero-tag {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 28px;
+
+  color: #4f8cff;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 4px;
+}
+
+.hero-tag span {
+  width: 38px;
+  height: 2px;
+
+  display: block;
+
+  background: #1261ff;
+
+  box-shadow:
+    0 0 10px rgba(18, 97, 255, 0.8);
+}
+
+
+/* =========================================================
+   HERO HEADING
+========================================================= */
+
+.hero h1 {
+  max-width: 1000px;
+
+  color: #ffffff;
+
+  font-size: clamp(55px, 8vw, 105px);
+
+  line-height: 0.94;
+
+  letter-spacing: -5px;
+
+  font-weight: 900;
+}
+
+
+/* ONLY SELECTED WORDS ARE BLUE */
+
+.hero h1 span {
+  color: #1261ff;
+
+  text-shadow:
+    0 0 30px rgba(18, 97, 255, 0.35);
+}
+
+
+/* =========================================================
+   HERO DESCRIPTION
+========================================================= */
+
+.hero-description {
+  max-width: 620px;
+
+  margin-top: 35px;
+
+  color: #c8c8c8;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   HERO ACTIONS
+========================================================= */
+
+.hero-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 25px;
+
+  margin-top: 38px;
+}
+
+
+/* PRIMARY BUTTON */
+
+.hero-primary {
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 16px 24px;
+
+  border: 1px solid #1261ff;
+
+  border-radius: 5px;
+
+  background: #1261ff;
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.hero-primary span {
+  font-size: 20px;
+
+  line-height: 0;
+
+  transition: 0.3s ease;
+}
+
+.hero-primary:hover {
+  background: #ffffff;
+
+  border-color: #ffffff;
+
+  color: #000000;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 35px rgba(18, 97, 255, 0.3);
+}
+
+.hero-primary:hover span {
+  transform: translateX(5px);
+}
+
+
+/* =========================================================
+   SECONDARY LINK
+========================================================= */
+
+.hero-secondary {
+  position: relative;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  transition: 0.3s ease;
+}
+
+.hero-secondary::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -7px;
+
+  width: 100%;
+  height: 1px;
+
+  background: #1261ff;
+}
+
+.hero-secondary:hover {
+  color: #1261ff;
+}
+
+
+/* =========================================================
+   HERO SCROLL INDICATOR
+========================================================= */
+
+.hero-scroll {
+  position: absolute;
+
+  right: 6%;
+  bottom: 40px;
+
+  z-index: 3;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  color: #666666;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 3px;
+
+  writing-mode: vertical-rl;
+}
+
+.hero-scroll span {
+  width: 1px;
+
+  height: 45px;
+
+  background: #1261ff;
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about {
+  min-height: 650px;
+
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 1.2fr 0.8fr;
+
+  align-items: center;
+
+  gap: 70px;
+
+  padding: 110px 7%;
+
+  background: #080808;
+
+  border-top: 1px solid #222222;
+
+  overflow: hidden;
+}
+
+
+/* BLUE EDGE */
+
+.about::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 4px;
+  height: 100%;
+
+  background: #1261ff;
+
+  box-shadow:
+    0 0 20px rgba(18, 97, 255, 0.6);
+}
+
+
+/* ABOUT CONTENT */
+
+.about-content {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 750px;
+}
+
+
+/* ABOUT LABEL */
+
+.about-label {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 22px;
+
+  color: #4f8cff;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 4px;
+}
+
+.about-label::before {
+  content: "";
+
+  width: 38px;
+  height: 2px;
+
+  background: #1261ff;
+}
+
+
+/* ABOUT HEADING */
+
+.about h2 {
+  color: #ffffff;
+
+  font-size: clamp(40px, 5vw, 65px);
+
+  line-height: 1.05;
+
+  letter-spacing: -3px;
+
+  font-weight: 800;
+}
+
+
+/* BLUE TEXT IN ABOUT */
+
+.about h2 span {
+  color: #1261ff;
+
+  text-shadow:
+    0 0 20px rgba(18, 97, 255, 0.25);
+}
+
+
+/* ABOUT DESCRIPTION */
+
+.about-content > p:last-child {
+  max-width: 650px;
+
+  margin-top: 30px;
+
+  color: #c8c8c8;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   ABOUT LOGO
+========================================================= */
+
+.about-logo {
+  min-height: 350px;
+
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+/* BLUE LOGO GLOW */
+
+.about-logo::before {
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+
+  background: rgba(18, 97, 255, 0.15);
+
+  filter: blur(80px);
+}
+
+
+/* LOGO */
+
+.about-logo img {
+  position: relative;
+
+  z-index: 2;
+
+  width: 300px;
+
+  max-width: 100%;
+
+  height: auto;
+
+  filter:
+    drop-shadow(
+      0 0 30px rgba(18, 97, 255, 0.3)
+    );
+
+  transition: 0.4s ease;
+}
+
+.about-logo img:hover {
+  transform: scale(1.05);
+
+  filter:
+    drop-shadow(
+      0 0 45px rgba(18, 97, 255, 0.45)
+    );
+}
+
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.simple-section {
+  min-height: 600px;
+
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  padding: 110px 7%;
+
+  background: #ffffff;
+
+  border-top: 1px solid #dddddd;
+}
+
+
+/* SECTION LABEL */
+
+.section-label {
+  margin-bottom: 25px;
+
+  color: #1261ff;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  letter-spacing: 4px;
+}
+
+
+/* SECTION HEADING */
+
+.simple-section h2 {
+  max-width: 950px;
+
+  color: #080808;
+
+  font-size: clamp(45px, 7vw, 85px);
+
+  line-height: 0.98;
+
+  letter-spacing: -4px;
+
+  font-weight: 900;
+}
+
+.simple-section h2 span {
+  color: #1261ff;
+}
+
+
+/* =========================================================
+   PORTFOLIO
+========================================================= */
+
+.portfolio-section {
+  background: #000000;
+
+  border-top: 1px solid #222222;
+}
+
+.portfolio-section h2 {
+  color: #ffffff;
+}
+
+.portfolio-section h2 span {
+  color: #1261ff;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact-section {
+  min-height: 600px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  padding: 100px 7%;
+
+  background: #ffffff;
+
+  border-top: 1px solid #dddddd;
+}
+
+
+.contact-section h2 {
+  color: #000000;
+
+  font-size: clamp(50px, 7vw, 90px);
+
+  line-height: 0.96;
+
+  letter-spacing: -4px;
+
+  font-weight: 900;
+}
+
+.contact-section h2 span {
+  color: #1261ff;
+}
+
+
+/* CONTACT BUTTON */
+
+.contact-button {
+  margin-top: 40px;
+
+  padding: 17px 35px;
+
+  border: none;
+
+  border-radius: 5px;
+
+  background: #1261ff;
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 30px rgba(18, 97, 255, 0.25);
+
+  transition: 0.3s ease;
+}
+
+.contact-button:hover {
+  background: #000000;
+
+  transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .navbar-links {
+    gap: 22px;
+  }
+
+  .hero {
+    padding: 90px 5%;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+
+    padding: 100px 5%;
+
+    gap: 60px;
+  }
+
+  .about-logo {
+    min-height: 280px;
+  }
+
+  .simple-section {
+    padding: 90px 5%;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: calc(100vh - 135px);
+
+    padding: 70px 5%;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .hero-scroll {
+    display: none;
+  }
+
+  .hero-grid {
+    background-size: 50px 50px;
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  .navbar {
+    height: auto;
+
+    padding: 20px 5%;
+
+    flex-direction: column;
+
+    gap: 20px;
+  }
+
+  .navbar-logo img {
+    width: 135px;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 17px;
+  }
+
+  .navbar-links a {
+    font-size: 13px;
+  }
+
+  .about {
+    padding: 80px 5%;
+  }
+
+  .about h2 {
+    letter-spacing: -2px;
+  }
+
+  .about-content > p:last-child {
+    font-size: 16px;
+  }
+
+  .about-logo img {
+    width: 230px;
+  }
+
+  .simple-section h2,
+  .contact-section h2 {
+    letter-spacing: -3px;
+  }
+}
+/* =========================================================
+   ABOUT BUTTON
+========================================================= */
+
+.about-button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  margin-top: 35px;
+
+  padding: 15px 24px;
+
+  border: 1px solid #1261ff;
+
+  border-radius: 5px;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.about-button span {
+  font-size: 20px;
+
+  transition: 0.3s ease;
+}
+
+.about-button:hover {
+  background: #1261ff;
+
+  color: #ffffff;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 30px rgba(18, 97, 255, 0.25);
+}
+
+.about-button:hover span {
+  transform: translateX(5px);
+}
+
+
+/* =========================================================
+   ABOUT LOGO RING
+========================================================= */
+
+.logo-ring {
+  position: absolute;
+
+  width: 360px;
+  height: 360px;
+
+  border: 1px solid rgba(18, 97, 255, 0.35);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 50px rgba(18, 97, 255, 0.08);
+
+  animation: logoPulse 4s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   LOGO ANIMATION
+========================================================= */
+
+@keyframes logoPulse {
+
+  0% {
+    transform: scale(0.95);
+
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1);
+
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.95);
+
+    opacity: 0.5;
+  }
+
+}
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.services {
+  position: relative;
+
+  padding: 120px 7%;
+
+  background: #000000;
+
+  border-top: 1px solid #222222;
+}
+
+
+/* SERVICES HEADER */
+
+.services-header {
+  max-width: 850px;
+
+  margin-bottom: 70px;
+}
+
+.services-label {
+  margin-bottom: 22px;
+
+  color: #1261ff;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  letter-spacing: 4px;
+}
+
+.services-header h2 {
+  color: #ffffff;
+
+  font-size: clamp(42px, 6vw, 75px);
+
+  line-height: 1;
+
+  letter-spacing: -4px;
+
+  font-weight: 900;
+}
+
+.services-header h2 span {
+  color: #1261ff;
+}
+
+.services-intro {
+  max-width: 650px;
+
+  margin-top: 28px;
+
+  color: #999999;
+
+  font-size: 16px;
+
+  line-height: 1.8;
+}
+
+
+/* SERVICES GRID */
+
+.services-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 20px;
+}
+
+
+/* SERVICE CARD */
+
+.service-card {
+  position: relative;
+
+  min-height: 300px;
+
+  padding: 35px;
+
+  background: #080808;
+
+  border: 1px solid #222222;
+
+  overflow: hidden;
+
+  transition: 0.4s ease;
+}
+
+
+/* BLUE HOVER LINE */
+
+.service-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 0;
+  height: 3px;
+
+  background: #1261ff;
+
+  transition: 0.4s ease;
+}
+
+.service-card:hover::before {
+  width: 100%;
+}
+
+
+/* CARD HOVER */
+
+.service-card:hover {
+  border-color: #1261ff;
+
+  transform: translateY(-6px);
+
+  box-shadow:
+    0 20px 50px rgba(18, 97, 255, 0.08);
+}
+
+
+/* NUMBER */
+
+.service-number {
+  position: absolute;
+
+  top: 28px;
+  right: 30px;
+
+  color: #333333;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  transition: 0.3s ease;
+}
+
+.service-card:hover .service-number {
+  color: #1261ff;
+}
+
+
+/* ICON */
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 35px;
+
+  border: 1px solid #1261ff;
+
+  color: #1261ff;
+
+  font-size: 20px;
+
+  transition: 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+  background: #1261ff;
+
+  color: #ffffff;
+
+  transform: rotate(8deg);
+}
+
+
+/* TITLE */
+
+.service-card h3 {
+  color: #ffffff;
+
+  font-size: 25px;
+
+  font-weight: 700;
+
+  margin-bottom: 15px;
+}
+
+
+/* DESCRIPTION */
+
+.service-card p {
+  max-width: 420px;
+
+  color: #888888;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+/* ARROW */
+
+.service-arrow {
+  position: absolute;
+
+  right: 30px;
+  bottom: 25px;
+
+  color: #1261ff;
+
+  font-size: 25px;
+
+  transition: 0.3s ease;
+}
+
+.service-card:hover .service-arrow {
+  transform: translate(5px, -5px);
+}
+
+
+/* =========================================================
+   SERVICES RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .services {
+    padding: 90px 5%;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-header h2 {
+    letter-spacing: -3px;
+  }
+
+  .service-card {
+    min-height: 280px;
+  }
+}
+/* =========================================================
+   PORTFOLIO
+========================================================= */
+
+.portfolio {
+  position: relative;
+
+  padding: 120px 7%;
+
+  background: #070707;
+
+  border-top: 1px solid #222222;
+}
+
+
+/* PORTFOLIO HEADER */
+
+.portfolio-header {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 60px;
+
+  margin-bottom: 70px;
+}
+
+.portfolio-label {
+  margin-bottom: 22px;
+
+  color: #1261ff;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
+  letter-spacing: 4px;
+}
+
+.portfolio-header h2 {
+  color: #ffffff;
+
+  font-size: clamp(42px, 6vw, 75px);
+
+  line-height: 1;
+
+  letter-spacing: -4px;
+
+  font-weight: 900;
+}
+
+.portfolio-header h2 span {
+  color: #1261ff;
+}
+
+.portfolio-intro {
+  max-width: 420px;
+
+  color: #888888;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   PORTFOLIO GRID
+========================================================= */
+
+.portfolio-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 25px;
+}
+
+
+/* =========================================================
+   PORTFOLIO CARD
+========================================================= */
+
+.portfolio-card {
+  position: relative;
+
+  min-height: 380px;
+
+  background: #111111;
+
+  border: 1px solid #222222;
+
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition: 0.4s ease;
+}
+
+.portfolio-card:hover {
+  border-color: #1261ff;
+
+  transform: translateY(-6px);
+
+  box-shadow:
+    0 25px 60px rgba(18, 97, 255, 0.1);
+}
+
+
+/* =========================================================
+   VISUAL PLACEHOLDER
+========================================================= */
+
+.portfolio-placeholder {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(18, 97, 255, 0.2),
+      transparent 45%
+    ),
+    #0d0d0d;
+
+  transition: 0.5s ease;
+}
+
+.portfolio-placeholder::before {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  border: 1px solid rgba(18, 97, 255, 0.3);
+
+  border-radius: 50%;
+
+  transition: 0.5s ease;
+}
+
+.portfolio-placeholder span {
+  position: relative;
+
+  z-index: 2;
+
+  color: #1261ff;
+
+  font-size: 55px;
+
+  font-weight: 900;
+
+  opacity: 0.4;
+}
+
+.portfolio-card:hover .portfolio-placeholder {
+  transform: scale(1.05);
+}
+
+.portfolio-card:hover .portfolio-placeholder::before {
+  width: 240px;
+  height: 240px;
+
+  border-color: #1261ff;
+}
+
+
+/* =========================================================
+   PORTFOLIO INFO
+========================================================= */
+
+.portfolio-info {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 3;
+
+  padding: 30px;
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(0, 0, 0, 0.95)
+    );
+}
+
+.portfolio-info p {
+  margin-bottom: 8px;
+
+  color: #1261ff;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.portfolio-info h3 {
+  color: #ffffff;
+
+  font-size: 24px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   PORTFOLIO RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .portfolio {
+    padding: 90px 5%;
+  }
+
+  .portfolio-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 25px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-card {
+    min-height: 330px;
+  }
+
+  .portfolio-header h2 {
+    letter-spacing: -3px;
+  }
+}
