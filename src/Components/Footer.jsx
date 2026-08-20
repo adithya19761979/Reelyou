@@ -1,5 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import {
+  FaInstagram,
+  FaYoutube,
+  FaWhatsapp,
+} from "react-icons/fa";
 import logo from "../assets/Logo/ReelYou.png";
 
 function Footer() {
@@ -45,28 +50,36 @@ function Footer() {
         {/* SOCIAL */}
         <div className="footer-social">
 
+          {/* INSTAGRAM */}
           <a
             href="https://www.instagram.com/wereelyouu/"
             target="_blank"
             rel="noreferrer"
+            aria-label="Instagram"
           >
-            Instagram
+            <FaInstagram />
           </a>
 
+
+          {/* YOUTUBE */}
           <a
             href="https://www.youtube.com/@ReelYou99"
             target="_blank"
             rel="noreferrer"
+            aria-label="YouTube"
           >
-            YouTube
+            <FaYoutube />
           </a>
 
+
+          {/* WHATSAPP */}
           <a
             href="https://wa.me/918106727818"
             target="_blank"
             rel="noreferrer"
+            aria-label="WhatsApp"
           >
-            WhatsApp
+            <FaWhatsapp />
           </a>
 
         </div>

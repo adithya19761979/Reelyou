@@ -4,6 +4,7 @@ import {
   FaInstagram,
   FaYoutube,
   FaMapMarkerAlt,
+  FaEnvelope,
 } from "react-icons/fa";
 
 function Contact() {
@@ -30,7 +31,6 @@ function Contact() {
 
       </div>
 
-
       <div className="contact-content">
 
         <div className="contact-info">
@@ -42,7 +42,6 @@ function Contact() {
             rel="noreferrer"
             className="contact-item"
           >
-
             <div className="contact-icon">
               <FaWhatsapp />
             </div>
@@ -53,7 +52,24 @@ function Contact() {
             </div>
 
             <span className="contact-arrow">↗</span>
+          </a>
 
+
+          {/* EMAIL */}
+          <a
+            href="mailto:wereelyou99@gmail.com"
+            className="contact-item"
+          >
+            <div className="contact-icon">
+              <FaEnvelope />
+            </div>
+
+            <div>
+              <span>EMAIL</span>
+              <p>wereelyou99@gmail.com</p>
+            </div>
+
+            <span className="contact-arrow">↗</span>
           </a>
 
 
@@ -64,7 +80,6 @@ function Contact() {
             rel="noreferrer"
             className="contact-item"
           >
-
             <div className="contact-icon">
               <FaInstagram />
             </div>
@@ -75,7 +90,6 @@ function Contact() {
             </div>
 
             <span className="contact-arrow">↗</span>
-
           </a>
 
 
@@ -86,7 +100,6 @@ function Contact() {
             rel="noreferrer"
             className="contact-item"
           >
-
             <div className="contact-icon">
               <FaYoutube />
             </div>
@@ -97,7 +110,6 @@ function Contact() {
             </div>
 
             <span className="contact-arrow">↗</span>
-
           </a>
 
 
@@ -110,7 +122,7 @@ function Contact() {
 
             <div>
               <span>LOCATION</span>
-              <p>Ongole,Andhra Pradesh</p>
+              <p>Ongole, Andhra Pradesh</p>
             </div>
 
           </div>
