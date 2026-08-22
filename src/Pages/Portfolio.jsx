@@ -41,36 +41,32 @@ function Portfolio() {
     },
   ];
 
-  /* ========================================
-     SMART VIDEO PLAYBACK
-  ======================================== */
-
   useEffect(() => {
     const videos = videoRefs.current;
 
     const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      const video = entry.target;
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
 
-      if (entry.isIntersecting) {
-        videos.forEach((otherVideo) => {
-          if (otherVideo && otherVideo !== video) {
-            otherVideo.pause();
+          if (entry.isIntersecting) {
+            videos.forEach((otherVideo) => {
+              if (otherVideo && otherVideo !== video) {
+                otherVideo.pause();
+              }
+            });
+
+            video.play().catch(() => {});
+          } else {
+            video.pause();
           }
         });
-
-        video.play().catch(() => {});
-      } else {
-        video.pause();
+      },
+      {
+        rootMargin: "100px 0px",
+        threshold: 0.25,
       }
-    });
-  },
-  {
-    rootMargin: "0px",
-    threshold: 0.5,
-  }
-);
+    );
 
     videos.forEach((video) => {
       if (video) {
@@ -82,10 +78,6 @@ function Portfolio() {
       observer.disconnect();
     };
   }, []);
-
-  /* ========================================
-     OPEN VIDEO
-  ======================================== */
 
   const openVideo = (project) => {
     videoRefs.current.forEach((video) => {
@@ -103,10 +95,6 @@ function Portfolio() {
     );
   };
 
-  /* ========================================
-     CLOSE VIDEO
-  ======================================== */
-
   const closeVideo = () => {
     if (window.history.state?.portfolioVideo) {
       window.history.back();
@@ -114,10 +102,6 @@ function Portfolio() {
       setSelectedVideo(null);
     }
   };
-
-  /* ========================================
-     HANDLE BROWSER BACK BUTTON
-  ======================================== */
 
   useEffect(() => {
     const handlePopState = () => {
@@ -134,14 +118,9 @@ function Portfolio() {
   return (
     <section className="portfolio" id="portfolio">
 
-      {/* ========================================
-          HEADER
-      ======================================== */}
-
       <div className="portfolio-header">
 
         <div className="portfolio-heading">
-
           <p className="portfolio-label">
             SELECTED WORK
           </p>
@@ -150,7 +129,6 @@ function Portfolio() {
             Stories made to
             <span> be seen.</span>
           </h2>
-
         </div>
 
         <p className="portfolio-intro">
@@ -160,20 +138,13 @@ function Portfolio() {
 
       </div>
 
-      {/* ========================================
-          PROJECT GRID
-      ======================================== */}
-
       <div className="portfolio-grid">
 
         {projects.map((project, index) => (
-
           <div
             className={`portfolio-card ${project.size}`}
             key={project.number}
           >
-
-            {/* VIDEO */}
 
             <div className="portfolio-placeholder">
 
@@ -185,22 +156,16 @@ function Portfolio() {
                 muted
                 loop
                 playsInline
-                preload="none"
+                preload="metadata"
               />
 
-              {/* CINEMATIC OVERLAY */}
-
               <div className="portfolio-video-overlay"></div>
-
-              {/* PROJECT NUMBER */}
 
               <span className="portfolio-number">
                 {project.number}
               </span>
 
             </div>
-
-            {/* PROJECT INFO */}
 
             <div className="portfolio-info">
 
@@ -223,17 +188,11 @@ function Portfolio() {
             </div>
 
           </div>
-
         ))}
 
       </div>
 
-      {/* ========================================
-          FULL VIDEO MODAL
-      ======================================== */}
-
       {selectedVideo && (
-
         <div
           className="portfolio-modal"
           onClick={closeVideo}
@@ -244,8 +203,6 @@ function Portfolio() {
             onClick={(event) => event.stopPropagation()}
           >
 
-            {/* CLOSE BUTTON */}
-
             <button
               type="button"
               className="portfolio-modal-close"
@@ -255,8 +212,6 @@ function Portfolio() {
               ×
             </button>
 
-            {/* VIDEO */}
-
             <video
               src={selectedVideo.video}
               controls
@@ -265,8 +220,6 @@ function Portfolio() {
               playsInline
               preload="metadata"
             />
-
-            {/* VIDEO INFORMATION */}
 
             <div className="portfolio-modal-info">
 
@@ -283,7 +236,6 @@ function Portfolio() {
           </div>
 
         </div>
-
       )}
 
     </section>
