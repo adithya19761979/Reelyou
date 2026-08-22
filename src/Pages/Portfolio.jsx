@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 
-import cookingVideo from "../assets/Videos/Cooking.mp4";
+import cookingVideo from "../assets/Videos/Cooking.MP4";
 import brandFilmVideo from "../assets/Videos/BrandFilm.mp4";
 import cafeVideo from "../assets/Videos/Cafe.mp4";
 import momentsVideo from "../assets/Videos/Moments.mp4";
@@ -49,31 +49,28 @@ function Portfolio() {
     const videos = videoRefs.current;
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const video = entry.target;
+  (entries) => {
+    entries.forEach((entry) => {
+      const video = entry.target;
 
-          if (entry.isIntersecting) {
-            // Pause every other video
-            videos.forEach((otherVideo) => {
-              if (otherVideo && otherVideo !== video) {
-                otherVideo.pause();
-              }
-            });
-
-            // Start only the visible video
-            video.play().catch(() => {});
-          } else {
-            // Pause videos that leave the screen
-            video.pause();
+      if (entry.isIntersecting) {
+        videos.forEach((otherVideo) => {
+          if (otherVideo && otherVideo !== video) {
+            otherVideo.pause();
           }
         });
-      },
-      {
-        rootMargin: "200px 0px",
-        threshold: 0.25,
+
+        video.play().catch(() => {});
+      } else {
+        video.pause();
       }
-    );
+    });
+  },
+  {
+    rootMargin: "0px",
+    threshold: 0.5,
+  }
+);
 
     videos.forEach((video) => {
       if (video) {

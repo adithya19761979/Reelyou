@@ -238,8 +238,7 @@ textarea {
 
 .hero h1 span {
   color: #1261ff;
-  text-shadow:
-    0 0 30px rgba(18, 97, 255, 0.35);
+  text-shadow: 0 0 30px rgba(18, 97, 255, 0.35);
 }
 
 .hero-description {
@@ -284,8 +283,7 @@ textarea {
   border-color: #fff;
   color: #000;
   transform: translateY(-3px);
-  box-shadow:
-    0 12px 35px rgba(18, 97, 255, 0.3);
+  box-shadow: 0 12px 35px rgba(18, 97, 255, 0.3);
 }
 
 .hero-primary:hover span {
@@ -361,8 +359,7 @@ textarea {
   width: 4px;
   height: 100%;
   background: #1261ff;
-  box-shadow:
-    0 0 20px rgba(18, 97, 255, 0.6);
+  box-shadow: 0 0 20px rgba(18, 97, 255, 0.6);
 }
 
 .about-content {
@@ -399,8 +396,7 @@ textarea {
 
 .about h2 span {
   color: #1261ff;
-  text-shadow:
-    0 0 20px rgba(18, 97, 255, 0.25);
+  text-shadow: 0 0 20px rgba(18, 97, 255, 0.25);
 }
 
 .about-content > p:last-child {
@@ -440,15 +436,13 @@ textarea {
   width: 300px;
   max-width: 100%;
   height: auto;
-  filter:
-    drop-shadow(0 0 30px rgba(18, 97, 255, 0.3));
+  filter: drop-shadow(0 0 30px rgba(18, 97, 255, 0.3));
   transition: 0.4s ease;
 }
 
 .about-logo img:hover {
   transform: scale(1.05);
-  filter:
-    drop-shadow(0 0 45px rgba(18, 97, 255, 0.45));
+  filter: drop-shadow(0 0 45px rgba(18, 97, 255, 0.45));
 }
 
 /* =========================================================
@@ -461,8 +455,7 @@ textarea {
   height: 360px;
   border: 1px solid rgba(18, 97, 255, 0.35);
   border-radius: 50%;
-  box-shadow:
-    0 0 50px rgba(18, 97, 255, 0.08);
+  box-shadow: 0 0 50px rgba(18, 97, 255, 0.08);
   animation: logoPulse 4s ease-in-out infinite;
 }
 
@@ -515,8 +508,7 @@ textarea {
   border-color: #1683ff;
   color: #fff;
   transform: translateY(-3px);
-  box-shadow:
-    0 12px 30px rgba(18, 97, 255, 0.25);
+  box-shadow: 0 12px 30px rgba(18, 97, 255, 0.25);
 }
 
 .about-button:hover span {
@@ -653,12 +645,11 @@ textarea {
   flex-direction: column;
   justify-content: space-between;
   padding: 35px;
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.025),
-      rgba(255, 255, 255, 0.005)
-    );
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.025),
+    rgba(255, 255, 255, 0.005)
+  );
   border: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
   transition:
@@ -686,14 +677,12 @@ textarea {
 .service-card:hover {
   transform: translateY(-8px);
   border-color: rgba(22, 131, 255, 0.5);
-  background:
-    radial-gradient(
-      circle at 80% 20%,
-      rgba(22, 131, 255, 0.08),
-      transparent 45%
-    );
-  box-shadow:
-    0 25px 60px rgba(18, 97, 255, 0.08);
+  background: radial-gradient(
+    circle at 80% 20%,
+    rgba(22, 131, 255, 0.08),
+    transparent 45%
+  );
+  box-shadow: 0 25px 60px rgba(18, 97, 255, 0.08);
 }
 
 .service-card-top {
@@ -779,12 +768,11 @@ textarea {
   align-items: center;
   padding: 150px 8% 100px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  background:
-    radial-gradient(
-      circle at 80% 40%,
-      rgba(22, 131, 255, 0.12),
-      transparent 35%
-    );
+  background: radial-gradient(
+    circle at 80% 40%,
+    rgba(22, 131, 255, 0.12),
+    transparent 35%
+  );
 }
 
 .services-hero-content {
@@ -876,10 +864,15 @@ textarea {
 
 /* =========================================================
    SERVICES PAGE — IMAGE CARDS
+   FIXED IMAGE FRAME
 ========================================================= */
 
 .services-page .service-card {
   position: relative;
+
+  /* Fixed frame */
+  width: 100%;
+  height: 420px;
   min-height: 420px;
 
   display: flex;
@@ -902,6 +895,28 @@ textarea {
     box-shadow 0.35s ease;
 }
 
+/*
+   Important:
+   The background image belongs to the card itself.
+   overflow:hidden keeps the image completely inside
+   the card frame.
+*/
+
+.services-page .service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background: inherit;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transform: scale(1.001);
+}
+
 /* Image overlay */
 
 .services-page .service-card-overlay {
@@ -909,13 +924,12 @@ textarea {
   inset: 0;
   z-index: 0;
 
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.08) 0%,
-      rgba(0, 0, 0, 0.30) 35%,
-      rgba(0, 0, 0, 0.92) 100%
-    );
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.30) 35%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
 
   transition: background 0.35s ease;
 }
@@ -927,14 +941,10 @@ textarea {
   position: absolute;
   left: 0;
   top: 0;
-
   width: 0;
   height: 3px;
-
   background: #1683ff;
-
   transition: width 0.4s ease;
-
   z-index: 3;
 }
 
@@ -947,21 +957,18 @@ textarea {
 .services-page .service-card:hover {
   transform: translateY(-8px);
   border-color: rgba(22, 131, 255, 0.5);
-
-  box-shadow:
-    0 25px 60px rgba(18, 97, 255, 0.12);
+  box-shadow: 0 25px 60px rgba(18, 97, 255, 0.12);
 }
 
 /* Hover overlay */
 
 .services-page .service-card:hover .service-card-overlay {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.14) 0%,
-      rgba(0, 0, 0, 0.42) 38%,
-      rgba(0, 0, 0, 0.95) 100%
-    );
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.42) 38%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
 }
 
 /* Card content */
@@ -969,7 +976,6 @@ textarea {
 .services-page .service-card-content {
   position: relative;
   z-index: 2;
-
   width: 100%;
   max-width: 600px;
 }
@@ -977,7 +983,6 @@ textarea {
 .services-page .service-number {
   display: block;
   margin-bottom: 60px;
-
   color: #1683ff;
   font-size: 12px;
   font-weight: 600;
@@ -986,7 +991,6 @@ textarea {
 
 .services-page .service-card-content h3 {
   margin: 0 0 15px;
-
   color: #fff;
   font-size: clamp(28px, 3vw, 40px);
   line-height: 1.1;
@@ -995,10 +999,82 @@ textarea {
 
 .services-page .service-card-content p {
   margin: 0;
-
   color: rgba(255, 255, 255, 0.75);
   font-size: 16px;
   line-height: 1.7;
+}
+
+/* =========================================================
+   SERVICE BACKGROUND SECTIONS
+========================================================= */
+
+.service-section {
+  position: relative;
+
+  width: 100%;
+
+  /* Keep a controlled frame */
+  height: 100vh;
+  min-height: 600px;
+
+  margin: 0;
+  padding: 0;
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+
+  border: none;
+  box-sizing: border-box;
+}
+
+.service-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  z-index: 1;
+  pointer-events: none;
+}
+
+.service-section > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   INDIVIDUAL SERVICE BACKGROUND IMAGES
+========================================================= */
+
+.brands-section {
+  background-image: url("./assets/Images/Brands.jpeg");
+}
+
+.celebrations-section {
+  background-image: url("./assets/Images/Celebrations.jpeg");
+}
+
+.food-section {
+  background-image: url("./assets/Images/Food.jpeg");
+}
+
+.housewarming-section {
+  background-image: url("./assets/Images/Housewarming.jpeg");
+}
+
+.socialmedia-section {
+  background-image: url("./assets/Images/Socialmedia.jpeg");
+}
+
+.weddings-section {
+  background-image: url("./assets/Images/Weddings.jpeg");
 }
 
 /* =========================================================
@@ -1062,13 +1138,11 @@ textarea {
 .services-cta {
   padding: 140px 8%;
   text-align: center;
-
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(22, 131, 255, 0.1),
-      transparent 45%
-    );
+  background: radial-gradient(
+    circle at center,
+    rgba(22, 131, 255, 0.1),
+    transparent 45%
+  );
 }
 
 .services-cta h2 {
@@ -1087,18 +1161,13 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 18px;
-
   margin-top: 40px;
   padding: 15px 24px;
-
   border: 1px solid rgba(22, 131, 255, 0.5);
-
   color: #fff;
   text-decoration: none;
-
   font-size: 14px;
   font-weight: 600;
-
   transition: 0.3s ease;
 }
 
@@ -1195,14 +1264,10 @@ textarea {
 .portfolio-card {
   position: relative;
   min-width: 0;
-
   background: #0d0d0d;
-
   border: 1px solid rgba(255, 255, 255, 0.08);
-
   overflow: hidden;
   isolation: isolate;
-
   transition:
     transform 0.4s ease,
     border-color 0.4s ease,
@@ -1211,11 +1276,8 @@ textarea {
 
 .portfolio-card:hover {
   transform: translateY(-8px);
-
   border-color: rgba(77, 163, 255, 0.5);
-
-  box-shadow:
-    0 25px 60px rgba(18, 97, 255, 0.1);
+  box-shadow: 0 25px 60px rgba(18, 97, 255, 0.1);
 }
 
 .portfolio-card.portfolio-large {
@@ -1237,16 +1299,11 @@ textarea {
 .portfolio-placeholder video {
   position: absolute;
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   display: block;
-
   object-fit: cover;
-
-  transition:
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .portfolio-card:hover .portfolio-placeholder video {
@@ -1263,27 +1320,22 @@ textarea {
   position: absolute;
   inset: 0;
   z-index: 1;
-
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.05) 20%,
-      rgba(0, 0, 0, 0.15) 45%,
-      rgba(0, 0, 0, 0.7) 100%
-    );
-
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.05) 20%,
+    rgba(0, 0, 0, 0.15) 45%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
   pointer-events: none;
-
   transition: background 0.4s ease;
 }
 
 .portfolio-card:hover .portfolio-video-overlay {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.08),
-      rgba(0, 0, 0, 0.45)
-    );
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.45)
+  );
 }
 
 /* =========================================================
@@ -1292,33 +1344,23 @@ textarea {
 
 .portfolio-placeholder-glow {
   position: absolute;
-
   width: 300px;
   height: 300px;
-
   top: 50%;
   left: 50%;
-
   z-index: 1;
-
   transform: translate(-50%, -50%);
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(77, 163, 255, 0.25),
-      transparent 70%
-    );
-
+  background: radial-gradient(
+    circle,
+    rgba(77, 163, 255, 0.25),
+    transparent 70%
+  );
   filter: blur(20px);
-
   transition: transform 0.6s ease;
 }
 
 .portfolio-card:hover .portfolio-placeholder-glow {
-  transform:
-    translate(-50%, -50%)
-    scale(1.5);
+  transform: translate(-50%, -50%) scale(1.5);
 }
 
 /* =========================================================
@@ -1328,14 +1370,10 @@ textarea {
 .portfolio-number,
 .portfolio-placeholder > span {
   position: absolute;
-
   top: 25px;
   left: 28px;
-
   z-index: 3;
-
   color: #fff;
-
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -1347,33 +1385,22 @@ textarea {
 
 .portfolio-play {
   position: absolute;
-
   top: 50%;
   left: 50%;
-
   z-index: 3;
-
   width: 70px;
   height: 70px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   transform: translate(-50%, -50%);
-
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
-
   background: rgba(0, 0, 0, 0.15);
-
   color: #fff;
-
   font-size: 22px;
-
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-
   transition:
     background 0.3s ease,
     transform 0.3s ease,
@@ -1381,10 +1408,7 @@ textarea {
 }
 
 .portfolio-card:hover .portfolio-play {
-  transform:
-    translate(-50%, -50%)
-    scale(1.12);
-
+  transform: translate(-50%, -50%) scale(1.12);
   background: #4da3ff;
   border-color: #4da3ff;
   color: #050505;
@@ -1397,17 +1421,13 @@ textarea {
 .portfolio-info {
   position: relative;
   z-index: 4;
-
   padding: 28px 30px 32px;
-
   background: #0d0d0d;
 }
 
 .portfolio-info p {
   margin: 0 0 10px;
-
   color: #4da3ff;
-
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -1415,9 +1435,7 @@ textarea {
 
 .portfolio-info h3 {
   margin: 0;
-
   color: #fff;
-
   font-size: 26px;
   font-weight: 600;
   line-height: 1.2;
@@ -1430,25 +1448,18 @@ textarea {
 
 .portfolio-view {
   position: relative;
-
   display: inline-flex;
   align-items: center;
-
   padding: 0;
   margin-top: 22px;
-
   border: none;
   background: transparent;
-
   color: rgba(255, 255, 255, 0.5);
-
   font-family: inherit;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-
   cursor: pointer;
-
   transition:
     color 0.3s ease,
     transform 0.3s ease;
@@ -1456,17 +1467,12 @@ textarea {
 
 .portfolio-view::after {
   content: "";
-
   position: absolute;
-
   left: 0;
   bottom: -5px;
-
   width: 0;
   height: 1px;
-
   background: #1268ff;
-
   transition: width 0.3s ease;
 }
 
@@ -1486,81 +1492,54 @@ textarea {
 .portfolio-modal {
   position: fixed;
   inset: 0;
-
   z-index: 99999;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 30px;
-
   background: rgba(0, 0, 0, 0.92);
-
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-
   animation: portfolioModalFade 0.3s ease;
 }
 
 .portfolio-modal-content {
   position: relative;
-
   width: min(1100px, 95vw);
-
   max-height: 90vh;
-
   overflow: hidden;
-
   background: #000;
-
   border-radius: 14px;
-
-  box-shadow:
-    0 30px 100px rgba(0, 0, 0, 0.5);
-
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
   animation: portfolioModalScale 0.3s ease;
 }
 
 .portfolio-modal-content video {
   display: block;
-
   width: 100%;
   max-height: 75vh;
-
   object-fit: contain;
-
   background: #000;
 }
 
 .portfolio-modal-close {
   position: absolute;
-
   top: 15px;
   right: 15px;
-
   z-index: 5;
-
   width: 42px;
   height: 42px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border: none;
   border-radius: 50%;
-
   background: rgba(0, 0, 0, 0.65);
-
   color: #fff;
-
   font-size: 30px;
   font-weight: 300;
   line-height: 1;
-
   cursor: pointer;
-
   transition:
     background 0.3s ease,
     transform 0.3s ease;
@@ -1578,11 +1557,8 @@ textarea {
 
 .portfolio-modal-info span {
   display: block;
-
   margin-bottom: 6px;
-
   color: #1268ff;
-
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -1590,9 +1566,7 @@ textarea {
 
 .portfolio-modal-info h3 {
   margin: 0;
-
   color: #111;
-
   font-size: 24px;
   font-weight: 700;
 }
@@ -1625,68 +1599,47 @@ textarea {
 
 .contact {
   position: relative;
-
   padding: 140px 8%;
-
   background: #050505;
-
   overflow: hidden;
-
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .contact::before {
   content: "";
-
   position: absolute;
-
   width: 500px;
   height: 500px;
-
   top: 50%;
   left: -250px;
-
   transform: translateY(-50%);
-
   background: rgba(0, 110, 255, 0.08);
-
   filter: blur(120px);
-
   border-radius: 50%;
-
   pointer-events: none;
 }
 
 .contact-header {
   position: relative;
   z-index: 2;
-
   max-width: 850px;
-
   margin-bottom: 80px;
 }
 
 .contact-label {
   margin-bottom: 22px;
-
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 4px;
-
   color: #1683ff;
 }
 
 .contact-header h2 {
   margin: 0;
-
   font-size: clamp(45px, 6vw, 85px);
-
   line-height: 0.98;
-
   font-weight: 700;
-
   letter-spacing: -3px;
-
   color: #fff;
 }
 
@@ -1696,19 +1649,15 @@ textarea {
 
 .contact-intro {
   max-width: 620px;
-
   margin-top: 30px;
-
   font-size: 17px;
   line-height: 1.8;
-
   color: rgba(255, 255, 255, 0.55);
 }
 
 .contact-content {
   position: relative;
   z-index: 2;
-
   width: 100%;
 }
 
@@ -1718,35 +1667,23 @@ textarea {
 
 .contact-info {
   display: grid;
-
   grid-template-columns: 1fr 1fr;
-
   gap: 20px;
-
   width: 100%;
   max-width: 850px;
 }
 
 .contact-item {
   position: relative;
-
   min-height: 100px;
-
   display: flex;
   align-items: center;
-
   gap: 18px;
-
   padding: 22px 24px;
-
   border: 1px solid rgba(255, 255, 255, 0.08);
-
   border-radius: 14px;
-
   background: rgba(255, 255, 255, 0.025);
-
   text-decoration: none;
-
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
@@ -1756,35 +1693,23 @@ textarea {
 
 .contact-item:hover {
   transform: translateY(-5px);
-
   border-color: rgba(22, 131, 255, 0.5);
-
   background: rgba(22, 131, 255, 0.06);
-
-  box-shadow:
-    0 15px 40px rgba(22, 131, 255, 0.08);
+  box-shadow: 0 15px 40px rgba(22, 131, 255, 0.08);
 }
 
 .contact-icon {
   width: 46px;
   height: 46px;
-
   flex-shrink: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border: 1px solid rgba(22, 131, 255, 0.3);
-
   border-radius: 50%;
-
   color: #1683ff;
-
   font-size: 20px;
-
   background: rgba(22, 131, 255, 0.05);
-
   transition:
     background 0.3s ease,
     color 0.3s ease,
@@ -1800,9 +1725,7 @@ textarea {
 .contact-item > div:last-child {
   display: flex;
   flex-direction: column;
-
   gap: 5px;
-
   min-width: 0;
 }
 
@@ -1810,23 +1733,17 @@ textarea {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
-
   color: rgba(255, 255, 255, 0.45);
 }
 
 .contact-item a,
 .contact-item p {
   margin: 0;
-
   color: #fff;
-
   font-size: 16px;
   font-weight: 500;
-
   text-decoration: none;
-
   word-break: break-word;
-
   transition: color 0.3s ease;
 }
 
@@ -1836,11 +1753,8 @@ textarea {
 
 .contact-arrow {
   margin-left: auto;
-
   font-size: 20px !important;
-
   color: #1683ff !important;
-
   transition: transform 0.3s ease;
 }
 
@@ -1855,27 +1769,21 @@ textarea {
 .contact-form {
   display: flex;
   flex-direction: column;
-
   gap: 28px;
-
   width: 100%;
   max-width: 850px;
-
   margin-top: 70px;
 }
 
 .form-row {
   display: grid;
-
   grid-template-columns: 1fr 1fr;
-
   gap: 25px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-
   gap: 10px;
 }
 
@@ -1883,28 +1791,19 @@ textarea {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1px;
-
   color: rgba(255, 255, 255, 0.55);
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
-
   padding: 17px 18px;
-
   border: 1px solid rgba(255, 255, 255, 0.12);
-
   border-radius: 3px;
-
   background: rgba(255, 255, 255, 0.03);
-
   color: #fff;
-
   font-size: 14px;
-
   outline: none;
-
   transition:
     border-color 0.3s ease,
     background 0.3s ease,
@@ -1924,11 +1823,8 @@ textarea {
 .form-group input:focus,
 .form-group textarea:focus {
   border-color: #1683ff;
-
   background: rgba(22, 131, 255, 0.04);
-
-  box-shadow:
-    0 0 0 3px rgba(22, 131, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(22, 131, 255, 0.06);
 }
 
 /* =========================================================
@@ -1937,45 +1833,32 @@ textarea {
 
 .contact-button {
   align-self: flex-start;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   gap: 25px;
-
   margin-top: 5px;
-
   padding: 17px 26px;
-
   border: none;
   border-radius: 3px;
-
   background: #1683ff;
-
   color: #fff;
-
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
-
   transition: 0.3s ease;
 }
 
 .contact-button span {
   font-size: 20px;
-
   transition: transform 0.3s ease;
 }
 
 .contact-button:hover {
   background: #fff;
   color: #050505;
-
   transform: translateY(-3px);
-
-  box-shadow:
-    0 12px 35px rgba(22, 131, 255, 0.2);
+  box-shadow: 0 12px 35px rgba(22, 131, 255, 0.2);
 }
 
 .contact-button:hover span {
@@ -1988,30 +1871,20 @@ textarea {
 
 .footer {
   position: relative;
-
   margin-top: 80px;
-
   padding: 70px 7% 25px;
-
   background: #050505;
-
   color: #fff;
-
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-top {
   width: 100%;
   max-width: 1200px;
-
   margin: 0 auto;
-
   display: grid;
-
   grid-template-columns: 1.3fr 1fr 1fr;
-
   gap: 60px;
-
   padding-bottom: 70px;
 }
 
@@ -2023,11 +1896,8 @@ textarea {
 
 .footer-brand a {
   display: inline-block;
-
   margin-bottom: 20px;
-
   opacity: 1;
-
   transition: none;
 }
 
@@ -2038,15 +1908,10 @@ textarea {
 .footer-brand img {
   width: 150px;
   height: auto;
-
   display: block;
-
   object-fit: contain;
-
   opacity: 1;
-
   margin-bottom: 20px;
-
   transition: transform 0.3s ease;
 }
 
@@ -2056,20 +1921,15 @@ textarea {
 
 .footer-brand p {
   max-width: 350px;
-
   margin: 0;
-
   color: #a9a9a9;
-
   font-size: 15px;
   line-height: 1.7;
 }
 
 .footer h3 {
   margin-bottom: 20px;
-
   color: #fff;
-
   font-size: 17px;
   font-weight: 600;
 }
@@ -2077,19 +1937,14 @@ textarea {
 .footer-links {
   display: flex;
   flex-direction: column;
-
   gap: 12px;
 }
 
 .footer-links a {
   width: fit-content;
-
   color: #a9a9a9;
-
   text-decoration: none;
-
   font-size: 14px;
-
   transition:
     color 0.3s ease,
     transform 0.3s ease;
@@ -2103,25 +1958,19 @@ textarea {
 .footer-contact {
   display: flex;
   flex-direction: column;
-
   gap: 12px;
 }
 
 .footer-contact p {
   color: #a9a9a9;
-
   font-size: 14px;
-
   margin: 0;
-
   line-height: 1.6;
 }
 
 .footer-contact a {
   color: #a9a9a9;
-
   text-decoration: none;
-
   transition: 0.3s ease;
 }
 
@@ -2131,69 +1980,48 @@ textarea {
 
 .footer-social {
   display: flex;
-
   gap: 12px;
-
   margin-top: 20px;
 }
 
 .footer-social a {
   width: 46px;
   height: 46px;
-
   border-radius: 50%;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   font-size: 20px;
-
   border: 1px solid rgba(255, 255, 255, 0.25);
-
   background: transparent;
-
   color: #fff;
-
   text-decoration: none;
-
   transition: all 0.3s ease;
 }
 
 .footer-social a:hover {
   transform: translateY(-3px);
-
   border-color: #fff;
-
   background: #168cff;
-
   color: #fff;
 }
 
 .footer-bottom {
   width: 100%;
   max-width: 1200px;
-
   margin: 50px auto 0;
-
   padding-top: 22px;
-
   border-top: 1px solid #202020;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: 20px;
 }
 
 .footer-bottom p {
   margin: 0;
-
   color: #777;
-
   font-size: 13px;
-
   line-height: 1.6;
 }
 
@@ -2204,33 +2032,24 @@ textarea {
 .about-page {
   width: 100%;
   min-height: 100vh;
-
   background: #050505;
-
   color: #fff;
-
   overflow: hidden;
 }
 
 .about-hero {
   position: relative;
-
   min-height: 65vh;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   padding: 150px 8% 100px;
-
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-
-  background:
-    radial-gradient(
-      circle at 80% 40%,
-      rgba(22, 131, 255, 0.12),
-      transparent 35%
-    );
+  background: radial-gradient(
+    circle at 80% 40%,
+    rgba(22, 131, 255, 0.12),
+    transparent 35%
+  );
 }
 
 .about-hero-content {
@@ -2239,9 +2058,7 @@ textarea {
 
 .about-small-label {
   margin: 0 0 22px;
-
   color: #1683ff;
-
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -2249,13 +2066,9 @@ textarea {
 
 .about-hero h1 {
   margin: 0;
-
   font-size: clamp(55px, 8vw, 115px);
-
   line-height: 0.95;
-
   letter-spacing: -5px;
-
   font-weight: 800;
 }
 
@@ -2265,28 +2078,19 @@ textarea {
 
 .about-hero-text {
   max-width: 620px;
-
   margin-top: 35px;
-
   color: rgba(255, 255, 255, 0.6);
-
   font-size: clamp(16px, 1.5vw, 20px);
-
   line-height: 1.7;
 }
 
 .about-hero-number {
   position: absolute;
-
   right: 8%;
   bottom: 70px;
-
   color: rgba(255, 255, 255, 0.12);
-
   font-size: 120px;
-
   font-weight: 800;
-
   line-height: 1;
 }
 
@@ -2296,13 +2100,9 @@ textarea {
 
 .about-main {
   display: grid;
-
   grid-template-columns: 1.1fr 0.9fr;
-
   align-items: center;
-
   gap: 80px;
-
   padding: 130px 8%;
 }
 
@@ -2312,11 +2112,8 @@ textarea {
 
 .about-main-content h2 {
   margin: 0 0 35px;
-
   font-size: clamp(42px, 5vw, 72px);
-
   line-height: 1;
-
   letter-spacing: -3px;
 }
 
@@ -2326,11 +2123,8 @@ textarea {
 
 .about-main-content > p:not(.about-small-label) {
   margin-bottom: 22px;
-
   color: rgba(255, 255, 255, 0.6);
-
   font-size: 17px;
-
   line-height: 1.8;
 }
 
@@ -2340,9 +2134,7 @@ textarea {
 
 .about-visual {
   position: relative;
-
   min-height: 500px;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2350,55 +2142,37 @@ textarea {
 
 .about-visual-glow {
   position: absolute;
-
   width: 300px;
   height: 300px;
-
   border-radius: 50%;
-
   background: rgba(22, 131, 255, 0.12);
-
   filter: blur(80px);
 }
 
 .about-visual .logo-ring {
   position: absolute;
-
   width: 330px;
   height: 330px;
-
   border: 1px solid rgba(22, 131, 255, 0.35);
-
   border-radius: 50%;
-
   animation: aboutRing 12s linear infinite;
 }
 
 .about-visual img {
   position: relative;
-
   z-index: 2;
-
   width: min(65%, 330px);
-
   height: auto;
-
   object-fit: contain;
 }
 
 .about-visual-text {
   position: absolute;
-
   bottom: 20px;
-
   display: flex;
-
   gap: 25px;
-
   color: rgba(255, 255, 255, 0.3);
-
   font-size: 10px;
-
   letter-spacing: 3px;
 }
 
@@ -2418,9 +2192,7 @@ textarea {
 
 .about-values {
   padding: 120px 8%;
-
   background: #070707;
-
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -2430,11 +2202,8 @@ textarea {
 
 .about-values-header h2 {
   margin: 0;
-
   font-size: clamp(42px, 5vw, 70px);
-
   line-height: 1;
-
   letter-spacing: -3px;
 }
 
@@ -2444,23 +2213,16 @@ textarea {
 
 .about-values-grid {
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
   gap: 20px;
 }
 
 .about-value-card {
   position: relative;
-
   min-height: 270px;
-
   padding: 35px;
-
   border: 1px solid rgba(255, 255, 255, 0.08);
-
   background: rgba(255, 255, 255, 0.02);
-
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
@@ -2469,31 +2231,24 @@ textarea {
 
 .about-value-card:hover {
   transform: translateY(-7px);
-
   border-color: rgba(22, 131, 255, 0.45);
-
   background: rgba(22, 131, 255, 0.04);
 }
 
 .about-value-card > span {
   color: #1683ff;
-
   font-size: 12px;
-
   letter-spacing: 2px;
 }
 
 .about-value-card h3 {
   margin: 65px 0 15px;
-
   font-size: 27px;
 }
 
 .about-value-card p {
   margin: 0;
-
   color: rgba(255, 255, 255, 0.55);
-
   line-height: 1.7;
 }
 
@@ -2503,24 +2258,18 @@ textarea {
 
 .about-cta {
   padding: 140px 8%;
-
   text-align: center;
-
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(22, 131, 255, 0.1),
-      transparent 45%
-    );
+  background: radial-gradient(
+    circle at center,
+    rgba(22, 131, 255, 0.1),
+    transparent 45%
+  );
 }
 
 .about-cta h2 {
   margin: 0;
-
   font-size: clamp(45px, 6vw, 85px);
-
   line-height: 0.95;
-
   letter-spacing: -4px;
 }
 
@@ -2537,6 +2286,27 @@ textarea {
 .portfolio,
 .contact {
   min-height: 80vh;
+}
+
+/* =========================================================
+   GLOBAL FULL WIDTH FIX
+========================================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+section {
+  margin: 0;
 }
 
 /* =========================================================
@@ -2602,6 +2372,7 @@ textarea {
   }
 
   .services-page .service-card {
+    height: 390px;
     min-height: 390px;
   }
 
@@ -2663,10 +2434,8 @@ textarea {
 
   .about {
     grid-template-columns: 1fr;
-
     padding-top: 100px;
     padding-bottom: 100px;
-
     gap: 60px;
   }
 
@@ -2684,6 +2453,7 @@ textarea {
   }
 
   .services-page .service-card {
+    height: 360px;
     min-height: 360px;
     padding: 30px;
   }
@@ -2694,9 +2464,7 @@ textarea {
 
   .portfolio-header {
     flex-direction: column;
-
     align-items: flex-start;
-
     gap: 30px;
   }
 
@@ -2706,7 +2474,6 @@ textarea {
 
   .portfolio-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 20px;
   }
 
@@ -2725,7 +2492,6 @@ textarea {
 
   .footer-top {
     grid-template-columns: 1.2fr 1fr;
-
     gap: 45px;
   }
 
@@ -2735,7 +2501,6 @@ textarea {
 
   .about-hero {
     min-height: 60vh;
-
     padding: 130px 7% 90px;
   }
 
@@ -2746,9 +2511,7 @@ textarea {
 
   .about-main {
     grid-template-columns: 1fr;
-
     gap: 50px;
-
     padding: 100px 7%;
   }
 
@@ -2766,15 +2529,12 @@ textarea {
 
   .services-hero {
     min-height: 60vh;
-
     padding: 130px 7% 90px;
   }
 
   .services-intro-section {
     grid-template-columns: 1fr;
-
     gap: 50px;
-
     padding: 100px 7%;
   }
 
@@ -2794,7 +2554,6 @@ textarea {
 @media (max-width: 768px) {
   .navbar {
     min-height: 75px;
-
     padding: 14px 5%;
   }
 
@@ -2808,19 +2567,16 @@ textarea {
 
   .hero {
     min-height: calc(100vh - 75px);
-
     padding: 75px 5% 90px;
   }
 
   .hero h1 {
     font-size: clamp(48px, 12vw, 72px);
-
     letter-spacing: -3px;
   }
 
   .hero-description {
     max-width: 620px;
-
     font-size: 16px;
   }
 
@@ -2838,7 +2594,6 @@ textarea {
 
   .about {
     grid-template-columns: 1fr;
-
     gap: 45px;
   }
 
@@ -2852,11 +2607,11 @@ textarea {
 
   .services-page .services-list {
     grid-template-columns: 1fr 1fr;
-
     gap: 16px;
   }
 
   .services-page .service-card {
+    height: 340px;
     min-height: 340px;
     padding: 26px;
   }
@@ -2876,29 +2631,23 @@ textarea {
 
   .portfolio-header {
     flex-direction: column;
-
     align-items: flex-start;
-
     gap: 25px;
-
     margin-bottom: 50px;
   }
 
   .portfolio-heading h2 {
     font-size: clamp(42px, 11vw, 60px);
-
     letter-spacing: -3px;
   }
 
   .portfolio-intro {
     max-width: 650px;
-
     font-size: 14px;
   }
 
   .portfolio-grid {
     grid-template-columns: 1fr;
-
     gap: 22px;
   }
 
@@ -2910,7 +2659,6 @@ textarea {
   .portfolio-placeholder,
   .portfolio-card.portfolio-large .portfolio-placeholder {
     height: min(58vw, 420px);
-
     min-height: 300px;
   }
 
@@ -2928,7 +2676,6 @@ textarea {
 
   .footer-top {
     grid-template-columns: 1fr 1fr;
-
     gap: 40px;
   }
 
@@ -2951,8 +2698,19 @@ textarea {
 
   .home-cta h2 {
     font-size: 48px;
-
     letter-spacing: -2px;
+  }
+
+  /*
+     FIXED MOBILE SERVICE FRAME
+  */
+
+  .service-section {
+    height: 80vh;
+    min-height: 520px;
+    background-size: cover;
+    background-position: center center;
+    overflow: hidden;
   }
 }
 
@@ -2963,12 +2721,9 @@ textarea {
 @media (max-width: 600px) {
   .navbar {
     min-height: auto;
-
     flex-direction: column;
     align-items: center;
-
     gap: 16px;
-
     padding: 17px 5%;
   }
 
@@ -2978,11 +2733,8 @@ textarea {
 
   .navbar-links {
     width: 100%;
-
     justify-content: center;
-
     flex-wrap: wrap;
-
     gap: 11px 17px;
   }
 
@@ -2996,13 +2748,11 @@ textarea {
 
   .hero {
     min-height: auto;
-
     padding: 72px 5% 90px;
   }
 
   .hero-tag {
     font-size: 10px;
-
     letter-spacing: 3px;
   }
 
@@ -3012,23 +2762,18 @@ textarea {
 
   .hero h1 {
     font-size: clamp(44px, 14vw, 68px);
-
     letter-spacing: -2.5px;
   }
 
   .hero-description {
     margin-top: 25px;
-
     font-size: 15px;
-
     line-height: 1.75;
   }
 
   .hero-actions {
     flex-direction: column;
-
     align-items: stretch;
-
     gap: 20px;
   }
 
@@ -3092,7 +2837,6 @@ textarea {
 
   .service-card {
     min-height: 300px;
-
     padding: 28px;
   }
 
@@ -3104,21 +2848,20 @@ textarea {
     font-size: 15px;
   }
 
-  /* SERVICES IMAGE CARDS */
+  /* =======================================================
+     SERVICES IMAGE CARDS
+  ======================================================= */
 
   .services-page .services-list {
     grid-template-columns: 1fr;
-
     padding: 70px 6%;
-
     gap: 16px;
   }
 
   .services-page .service-card {
+    height: 350px;
     min-height: 350px;
-
     padding: 28px;
-
     background-position: center center;
     background-size: cover;
   }
@@ -3142,29 +2885,24 @@ textarea {
 
   .portfolio-heading h2 {
     font-size: clamp(40px, 11vw, 52px);
-
     letter-spacing: -2px;
   }
 
   .portfolio-intro {
     font-size: 14px;
-
     line-height: 1.7;
   }
 
   .portfolio-placeholder,
   .portfolio-card.portfolio-large .portfolio-placeholder {
     height: min(72vw, 330px);
-
     min-height: 250px;
   }
 
   .portfolio-number,
   .portfolio-placeholder > span {
     top: 18px;
-
     left: 20px;
-
     font-size: 12px;
   }
 
@@ -3186,9 +2924,7 @@ textarea {
 
   .portfolio-modal-content {
     width: 100%;
-
     max-height: 94vh;
-
     border-radius: 8px;
   }
 
@@ -3206,12 +2942,9 @@ textarea {
 
   .portfolio-modal-close {
     top: 8px;
-
     right: 8px;
-
     width: 36px;
     height: 36px;
-
     font-size: 24px;
   }
 
@@ -3225,7 +2958,6 @@ textarea {
 
   .contact-header h2 {
     font-size: clamp(40px, 11vw, 52px);
-
     letter-spacing: -2px;
   }
 
@@ -3235,13 +2967,11 @@ textarea {
 
   .contact-info {
     grid-template-columns: 1fr;
-
     gap: 14px;
   }
 
   .contact-item {
     min-height: 90px;
-
     padding: 18px;
   }
 
@@ -3251,21 +2981,17 @@ textarea {
 
   .contact-button {
     width: 100%;
-
     justify-content: space-between;
   }
 
   .footer {
     margin-top: 60px;
-
     padding: 55px 6% 22px;
   }
 
   .footer-top {
     grid-template-columns: 1fr;
-
     gap: 35px;
-
     padding-bottom: 45px;
   }
 
@@ -3297,31 +3023,24 @@ textarea {
 
   .footer-bottom {
     flex-direction: column;
-
     align-items: flex-start;
-
     gap: 8px;
-
     margin-top: 0;
-
     text-align: left;
   }
 
   .about-hero {
     min-height: auto;
-
     padding: 110px 6% 80px;
   }
 
   .about-hero h1 {
     font-size: clamp(48px, 14vw, 72px);
-
     letter-spacing: -3px;
   }
 
   .about-hero-text {
     margin-top: 25px;
-
     font-size: 16px;
   }
 
@@ -3335,7 +3054,6 @@ textarea {
 
   .about-main-content h2 {
     font-size: 44px;
-
     letter-spacing: -2px;
   }
 
@@ -3354,15 +3072,12 @@ textarea {
 
   .about-visual img {
     width: 60%;
-
     max-width: 230px;
   }
 
   .about-visual-text {
     gap: 12px;
-
     font-size: 8px;
-
     letter-spacing: 2px;
   }
 
@@ -3376,7 +3091,6 @@ textarea {
 
   .about-values-header h2 {
     font-size: 44px;
-
     letter-spacing: -2px;
   }
 
@@ -3386,7 +3100,6 @@ textarea {
 
   .about-value-card {
     min-height: auto;
-
     padding: 28px;
   }
 
@@ -3400,31 +3113,26 @@ textarea {
 
   .about-cta h2 {
     font-size: 46px;
-
     letter-spacing: -2px;
   }
 
   .about-button {
     width: 100%;
-
     justify-content: center;
   }
 
   .services-hero {
     min-height: auto;
-
     padding: 110px 6% 80px;
   }
 
   .services-hero h1 {
     font-size: clamp(46px, 13vw, 70px);
-
     letter-spacing: -3px;
   }
 
   .services-hero-text {
     margin-top: 25px;
-
     font-size: 16px;
   }
 
@@ -3434,15 +3142,12 @@ textarea {
 
   .services-intro-section {
     grid-template-columns: 1fr;
-
     padding: 80px 6%;
-
     gap: 35px;
   }
 
   .services-intro-heading h2 {
     font-size: 44px;
-
     letter-spacing: -2px;
   }
 
@@ -3460,13 +3165,11 @@ textarea {
 
   .services-process-header h2 {
     font-size: 44px;
-
     letter-spacing: -2px;
   }
 
   .process-grid {
     grid-template-columns: 1fr;
-
     gap: 0;
   }
 
@@ -3484,14 +3187,24 @@ textarea {
 
   .services-cta h2 {
     font-size: 46px;
-
     letter-spacing: -2px;
   }
 
   .services-button {
     width: 100%;
-
     justify-content: center;
+  }
+
+  /* =======================================================
+     SERVICE BACKGROUND FIX — MOBILE
+  ======================================================= */
+
+  .service-section {
+    height: 75vh;
+    min-height: 480px;
+    background-size: cover;
+    background-position: center center;
+    overflow: hidden;
   }
 }
 
@@ -3502,19 +3215,16 @@ textarea {
 @media (max-width: 480px) {
   .hero {
     padding-top: 70px;
-
     padding-bottom: 85px;
   }
 
   .hero h1 {
     font-size: 47px;
-
     letter-spacing: -2px;
   }
 
   .hero-description {
     font-size: 14px;
-
     line-height: 1.7;
   }
 
@@ -3530,13 +3240,10 @@ textarea {
     width: 200px;
   }
 
-  /* SERVICES IMAGE CARDS */
-
   .services-page .service-card {
+    height: 320px;
     min-height: 320px;
-
     padding: 24px;
-
     background-size: cover;
     background-position: center;
   }
@@ -3555,14 +3262,12 @@ textarea {
 
   .contact-item {
     gap: 14px;
-
     padding: 18px;
   }
 
   .contact-icon {
     width: 42px;
     height: 42px;
-
     font-size: 18px;
   }
 
@@ -3609,7 +3314,6 @@ textarea {
   .portfolio-placeholder,
   .portfolio-card.portfolio-large .portfolio-placeholder {
     height: 260px;
-
     min-height: 240px;
   }
 
@@ -3629,7 +3333,6 @@ textarea {
   .portfolio-play {
     width: 48px;
     height: 48px;
-
     font-size: 18px;
   }
 }
@@ -3666,14 +3369,12 @@ textarea {
 
   .service-card {
     min-height: 280px;
-
     padding: 24px;
   }
 
   .service-icon {
     width: 42px;
     height: 42px;
-
     font-size: 18px;
   }
 
@@ -3683,17 +3384,13 @@ textarea {
 
   .service-arrow {
     right: 24px;
-
     bottom: 24px;
   }
 
-  /* SERVICES IMAGE CARDS */
-
   .services-page .service-card {
+    height: 300px;
     min-height: 300px;
-
     padding: 24px;
-
     background-size: cover;
     background-position: center center;
   }
@@ -3712,7 +3409,6 @@ textarea {
 
   .portfolio {
     padding-top: 65px;
-
     padding-bottom: 65px;
   }
 
@@ -3723,7 +3419,6 @@ textarea {
   .portfolio-placeholder,
   .portfolio-card.portfolio-large .portfolio-placeholder {
     height: 240px;
-
     min-height: 240px;
   }
 
@@ -3747,7 +3442,6 @@ textarea {
   .contact-icon {
     width: 40px;
     height: 40px;
-
     font-size: 17px;
   }
 
@@ -3807,11 +3501,11 @@ textarea {
   .portfolio-placeholder,
   .portfolio-card.portfolio-large .portfolio-placeholder {
     height: 240px;
-
     min-height: 220px;
   }
 
   .services-page .service-card {
+    height: 290px;
     min-height: 290px;
   }
 }
@@ -3844,7 +3538,6 @@ textarea {
   .portfolio-placeholder,
   .portfolio-card.portfolio-large .portfolio-placeholder {
     height: 220px;
-
     min-height: 220px;
   }
 
@@ -3857,8 +3550,8 @@ textarea {
   }
 
   .services-page .service-card {
+    height: 270px;
     min-height: 270px;
-
     padding: 22px;
   }
 
@@ -3897,7 +3590,6 @@ textarea {
 
   .portfolio-card:hover .portfolio-view {
     color: rgba(255, 255, 255, 0.5);
-
     transform: none;
   }
 
@@ -3923,109 +3615,135 @@ textarea {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-
     animation-iteration-count: 1 !important;
-
     transition-duration: 0.01ms !important;
   }
 }
 /* =========================================================
-   REELYOU - BACKGROUND IMAGE SECTIONS
+   REELYOU — SERVICE IMAGE FRAME FIX
+   Keeps service background images completely inside cards
 ========================================================= */
 
-.service-section {
+.services-page .service-card {
   position: relative;
-  width: 100%;
-  min-height: 100vh;
 
-  margin: 0;
-  padding: 0;
+  min-height: 360px;
 
-  background-size: cover;
-  background-position: center center;
+  display: flex;
+  align-items: flex-end;
+
+  padding: 35px;
+
   background-repeat: no-repeat;
 
+  /* FIX: keep the complete image inside the card */
+  background-size: 100% 100%;
+  background-position: center center;
+
   overflow: hidden;
-  border: none;
+  isolation: isolate;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
-/* Remove unwanted spacing */
-.service-section,
-.service-section::before,
-.service-section::after {
-  box-sizing: border-box;
-}
 
-/* Background overlay */
-.service-section::before {
-  content: "";
+/* Keep overlay inside the frame */
+.services-page .service-card-overlay {
   position: absolute;
   inset: 0;
 
   width: 100%;
   height: 100%;
 
-  background: rgba(0, 0, 0, 0.45);
+  z-index: 0;
 
-  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.35) 38%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+
+  pointer-events: none;
 }
 
-/* Content above image */
-.service-section > * {
+
+/* Keep content inside the card */
+.services-page .service-card-content {
   position: relative;
+
   z-index: 2;
-}
 
-
-/* =========================================================
-   INDIVIDUAL BACKGROUND IMAGES
-========================================================= */
-
-.brands-section {
-  background-image: url("../assets/Images/Brands.jpeg");
-}
-
-.celebrations-section {
-  background-image: url("../assets/Images/Celebrations.jpeg");
-}
-
-.food-section {
-  background-image: url("../assets/Images/Food.jpeg");
-}
-
-.housewarming-section {
-  background-image: url("../assets/Images/Housewarming.jpeg");
-}
-
-.socialmedia-section {
-  background-image: url("../assets/Images/Socialmedia.jpeg");
-}
-
-.weddings-section {
-  background-image: url("../assets/Images/Weddings.jpeg");
-}
-
-
-/* =========================================================
-   FULL SCREEN IMAGE FIX
-========================================================= */
-
-html,
-body,
-#root {
   width: 100%;
-  min-height: 100%;
-  margin: 0;
-  padding: 0;
+  max-width: 600px;
+
+  box-sizing: border-box;
 }
 
-body {
-  overflow-x: hidden;
+
+/* Keep top blue line inside frame */
+.services-page .service-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 0;
+  height: 3px;
+
+  background: #1683ff;
+
+  z-index: 3;
+
+  transition: width 0.4s ease;
 }
 
-/* Prevent default spacing */
-section {
-  margin: 0;
+
+/* Hover */
+.services-page .service-card:hover::before {
+  width: 100%;
+}
+
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media (min-width: 769px) {
+
+  .services-page .service-card {
+    min-height: 360px;
+    height: 360px;
+
+    background-size: 100% 100%;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) and (min-width: 769px) {
+
+  .services-page .service-card {
+    min-height: 340px;
+    height: 340px;
+
+    padding: 30px;
+
+    background-size: 100% 100%;
+    background-position: center center;
+  }
+
 }
 
 
@@ -4035,11 +3753,73 @@ section {
 
 @media (max-width: 768px) {
 
-  .service-section {
-    min-height: 80vh;
+  .services-page .services-list {
+    grid-template-columns: 1fr;
 
-    background-size: cover;
+    gap: 18px;
+
+    padding: 70px 5%;
+  }
+
+  .services-page .service-card {
+    width: 100%;
+
+    min-height: 320px;
+    height: 320px;
+
+    padding: 25px;
+
+    background-size: 100% 100%;
     background-position: center center;
+
+    overflow: hidden;
+  }
+
+  .services-page .service-card-content {
+    width: 100%;
+  }
+
+  .services-page .service-card-content h3 {
+    font-size: clamp(26px, 8vw, 34px);
+  }
+
+  .services-page .service-card-content p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .services-page .services-list {
+    padding: 60px 5%;
+  }
+
+  .services-page .service-card {
+    min-height: 290px;
+    height: 290px;
+
+    padding: 22px;
+
+    background-size: 100% 100%;
+  }
+
+  .services-page .service-number {
+    margin-bottom: 35px;
+  }
+
+  .services-page .service-card-content h3 {
+    font-size: 27px;
+  }
+
+  .services-page .service-card-content p {
+    font-size: 13px;
   }
 
 }
