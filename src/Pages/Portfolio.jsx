@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
-const cookingVideo = "YOUR_COOKING_CLOUDINARY_URL";
-const brandFilmVideo = "YOUR_BRANDFILM_CLOUDINARY_URL";
-const cafeVideo = "YOUR_CAFE_CLOUDINARY_URL";
-const momentsVideo = "YOUR_MOMENTS_CLOUDINARY_URL";
+import cookingVideo from "../assets/Videos/Cooking.mp4";
+import brandFilmVideo from "../assets/Videos/BrandFilm.mp4";
+import cafeVideo from "../assets/Videos/Cafe.mp4";
+import momentsVideo from "../assets/Videos/Moments.mp4";
 
 function Portfolio() {
   const [selectedVideo, setSelectedVideo] = useState(null);
+
+  const videoRefs = useRef([]);
 
   const projects = [
     {
@@ -40,10 +42,61 @@ function Portfolio() {
   ];
 
   /* ========================================
+     SMART VIDEO PLAYBACK
+  ======================================== */
+
+  useEffect(() => {
+    const videos = videoRefs.current;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+
+          if (entry.isIntersecting) {
+            // Pause every other video
+            videos.forEach((otherVideo) => {
+              if (otherVideo && otherVideo !== video) {
+                otherVideo.pause();
+              }
+            });
+
+            // Start only the visible video
+            video.play().catch(() => {});
+          } else {
+            // Pause videos that leave the screen
+            video.pause();
+          }
+        });
+      },
+      {
+        rootMargin: "200px 0px",
+        threshold: 0.25,
+      }
+    );
+
+    videos.forEach((video) => {
+      if (video) {
+        observer.observe(video);
+      }
+    });
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  /* ========================================
      OPEN VIDEO
   ======================================== */
 
   const openVideo = (project) => {
+    videoRefs.current.forEach((video) => {
+      if (video) {
+        video.pause();
+      }
+    });
+
     setSelectedVideo(project);
 
     window.history.pushState(
@@ -110,14 +163,13 @@ function Portfolio() {
 
       </div>
 
-
       {/* ========================================
           PROJECT GRID
       ======================================== */}
 
       <div className="portfolio-grid">
 
-        {projects.map((project) => (
+        {projects.map((project, index) => (
 
           <div
             className={`portfolio-card ${project.size}`}
@@ -129,12 +181,14 @@ function Portfolio() {
             <div className="portfolio-placeholder">
 
               <video
+                ref={(element) => {
+                  videoRefs.current[index] = element;
+                }}
                 src={project.video}
-                autoPlay
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
               />
 
               {/* CINEMATIC OVERLAY */}
@@ -148,7 +202,6 @@ function Portfolio() {
               </span>
 
             </div>
-
 
             {/* PROJECT INFO */}
 
@@ -178,7 +231,6 @@ function Portfolio() {
 
       </div>
 
-
       {/* ========================================
           FULL VIDEO MODAL
       ======================================== */}
@@ -206,17 +258,16 @@ function Portfolio() {
               ×
             </button>
 
-
             {/* VIDEO */}
 
             <video
               src={selectedVideo.video}
               controls
               autoPlay
+              muted
               playsInline
               preload="metadata"
             />
-
 
             {/* VIDEO INFORMATION */}
 

@@ -1,35 +1,56 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
+import weddingsImage from "../assets/Images/Weddings.jpeg";
+import housewarmingImage from "../assets/Images/Housewarming.jpeg";
+import brandsImage from "../assets/Images/Brands.jpeg";
+import socialMediaImage from "../assets/Images/Socialmedia.jpeg";
+import foodImage from "../assets/Images/Food.jpeg";
+import celebrationsImage from "../assets/Images/Celebrations.jpeg";
+
 function Services() {
   const services = [
     {
       number: "01",
-      icon: "◉",
-      title: "Brand Films",
+      title: "Weddings",
       description:
-        "Cinematic videos that capture your brand, story and personality and turn them into something people remember.",
+        "Cinematic wedding films that capture the emotions, celebrations, people and unforgettable moments of your special day.",
+      image: weddingsImage,
     },
     {
       number: "02",
-      icon: "✦",
-      title: "Social Media Content",
+      title: "Housewarming & Family Events",
       description:
-        "Scroll-stopping reels and short-form videos created to capture attention and keep your audience watching.",
+        "Beautifully crafted videos that preserve the joy, traditions and memories of housewarmings, birthdays, engagements and family celebrations.",
+      image: housewarmingImage,
     },
     {
       number: "03",
-      icon: "◆",
-      title: "Food & Product Films",
+      title: "Brand & Business Films",
       description:
-        "High-quality visuals that make your food and products look as good as they deserve.",
+        "Professional videos that showcase your brand, products, services and story in a way that connects with your audience.",
+      image: brandsImage,
     },
     {
       number: "04",
-      icon: "○",
-      title: "Event Coverage",
+      title: "Social Media Reels",
       description:
-        "We capture the energy, emotions and moments that make your event memorable.",
+        "Creative, engaging short-form videos designed to grab attention and give your social media presence a fresh look.",
+      image: socialMediaImage,
+    },
+    {
+      number: "05",
+      title: "Food & Product Videos",
+      description:
+        "High-quality visuals that make your food and products look appealing, premium and memorable.",
+      image: foodImage,
+    },
+    {
+      number: "06",
+      title: "Events & Celebrations",
+      description:
+        "Energetic event coverage that captures the atmosphere, emotions and moments you'll want to remember.",
+      image: celebrationsImage,
     },
   ];
 
@@ -59,9 +80,7 @@ function Services() {
 
         </div>
 
-        <div className="services-hero-number">
-          
-        </div>
+        <div className="services-hero-number"></div>
 
       </div>
 
@@ -86,15 +105,15 @@ function Services() {
         <div className="services-intro-text">
 
           <p>
-            Every business has something worth saying.
-            Our job is to turn that message into visuals
+            Every story has something worth remembering.
+            Our job is to turn those moments into visuals
             that people actually want to watch.
           </p>
 
           <p>
-            Whether you need a brand film, a social media
-            reel, product visuals or event coverage, we
-            approach every project with creativity and purpose.
+            From weddings and family celebrations to brand
+            films, social media content and product visuals,
+            we approach every project with creativity and purpose.
           </p>
 
         </div>
@@ -102,28 +121,28 @@ function Services() {
       </div>
 
 
-      {/* SERVICE CARDS */}
+      {/* SERVICES */}
       <div className="services-list">
 
         {services.map((service) => (
+
           <div
             className="service-card"
             key={service.number}
+            style={{
+              backgroundImage: `url(${service.image})`,
+            }}
           >
 
-            <div className="service-card-top">
+            {/* IMAGE OVERLAY */}
+            <div className="service-card-overlay"></div>
+
+            {/* SERVICE CONTENT */}
+            <div className="service-card-content">
 
               <span className="service-number">
                 {service.number}
               </span>
-
-              <span className="service-icon">
-                {service.icon}
-              </span>
-
-            </div>
-
-            <div className="service-card-content">
 
               <h3>
                 {service.title}
@@ -135,11 +154,8 @@ function Services() {
 
             </div>
 
-            <span className="service-arrow">
-              ↗
-            </span>
-
           </div>
+
         ))}
 
       </div>
@@ -166,30 +182,50 @@ function Services() {
         <div className="process-grid">
 
           <div className="process-item">
+
             <span>01</span>
-            <h3>Understand</h3>
+
+            <h3>
+              Understand
+            </h3>
+
             <p>
               We learn about your brand, your audience
               and what you want to achieve.
             </p>
+
           </div>
 
+
           <div className="process-item">
+
             <span>02</span>
-            <h3>Create</h3>
+
+            <h3>
+              Create
+            </h3>
+
             <p>
               We plan the visuals, capture the footage
               and bring your concept to life.
             </p>
+
           </div>
 
+
           <div className="process-item">
+
             <span>03</span>
-            <h3>Deliver</h3>
+
+            <h3>
+              Deliver
+            </h3>
+
             <p>
               We edit and refine every frame until the
               final video is ready to make an impact.
             </p>
+
           </div>
 
         </div>

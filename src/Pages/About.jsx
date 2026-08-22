@@ -28,9 +28,7 @@ function About() {
 
         </div>
 
-        <div className="about-hero-number">
-          01
-        </div>
+        
 
       </div>
 
