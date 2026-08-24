@@ -24,6 +24,3 @@ dist-ssr
 *.sw?
 
 .vercel
-
-src/assets/Videos/*.mp4
-src/assets/Videos/*.MP4
